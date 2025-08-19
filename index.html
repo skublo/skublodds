@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AKASH TRADING BOT - VIP</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: url('') no-repeat center center/cover;
+    }
+    .container {
+      max-width: 400px;
+      margin: 50px auto;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.8);
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+      z-index: 100;
+      position: relative;
+    }
+    select, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 16px;
+      background-color: #3498db;
+      color: #fff;
+    }
+    button:hover {
+      background-color: #2980b9;
+      transition: background-color 0.3s ease;
+    }
+    .signal, .status {
+      font-size: 18px;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+    .loader {
+      margin: 20px auto;
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid #3498db;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .developer-info {
+      position: absolute;
+      bottom: 10px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 14px;
+      color: #ff5733;
+    }
+    .popup {
+      background: rgba(0, 0, 0, 0.8);
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      visibility: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      transition: opacity 0.3s, visibility 0.3s;
+    }
+    .popup.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    .popup-content {
+      background: #1e1e1e;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+      color: #fff;
+      text-align: center;
+    }
+    .close-btn {
+      margin-top: 10px;
+      padding: 10px;
+      background-color: #e74c3c;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>AKASH TRADING BOT - VIP</h1>
+    <div id="status" class="status">Checking internet connection...</div>
+    <button id="freeTrialBtn">Free Trial</button>
+    <button id="vipBtn">VIP</button>
+  </div>
+
+  <!-- Free Trial Popup -->
+  <div id="freeTrialPopup" class="popup">
+    <div class="popup-content">
+      <h3>Enter Free Trial Password</h3>
+      <input type="password" id="trialPassword" placeholder="Enter password here" />
+      <button id="submitPassword">Submit</button>
+      <button class="close-btn">Close</button>
+    </div>
+  </div>
+
+  <!-- VIP Popup -->
+  <div id="vipPopup" class="popup">
+    <div class="popup-content">
+      <h3>VIP Subscription</h3>
+      <p>1 Day - 30$</p>
+      <p>3 Days - 50$</p>
+      <p>5 Days - 70$</p>
+      <p>Contact us on WhatsApp: <a href="https://wa.me/8801606811561" target="_blank">+8801606811561</a></p>
+      <button class="close-btn">Close</button>
+    </div>
+  </div>
+
+  <!-- Signal Page -->
+  <div id="signalPage" class="popup">
+    <div class="popup-content">
+      <h3>Select Pair and Get Signal</h3>
+      <select id="pairSelect">
+        <option value="EUR/USD">EUR/USD</option>
+        <option value="USD/JPY">USD/JPY</option>
+        <option value="AUD/USD">AUD/USD</option>
+        <option value="EUR/GBP">EUR/GBP</option>
+        <option value="GBP/AUD">GBP/AUD</option>
+      </select>
+      <button id="getSignal">Get Signal</button>
+      <div id="loader" class="loader" style="display:none;"></div>
+      <div id="signalResult" class="signal"></div>
+      <button class="close-btn">Close</button>
+    </div>
+  </div>
+
+  <!-- Developer Information -->
+  <div class="developer-info">
+    Developer - AKASH AHMED<br>
+    Contact: <a href="https://wa.me/8801606811561" target="_blank">+8801606811561</a><br>
+    &copy; 2025 Akash
+  </div>
+
+  <script>
+    const freeTrialPopup = document.getElementById('freeTrialPopup');
+    const vipPopup = document.getElementById('vipPopup');
+    const signalPage = document.getElementById('signalPage');
+    const trialPassword = 'DAY1WIN';
+    const randomTimes = [1, 2, 3, 4, 6, 10, 15];
+
+    // Function to update the trading status
+    function updateStatus(statusText) {
+      const statusElement = document.getElementById('status');
+      statusElement.textContent = statusText;
+    }
+
+    // Toggle Popup Visibility
+    function togglePopup(popupId, show) {
+      const popup = document.getElementById(popupId);
+      popup.classList.toggle('show', show);
+    }
+
+    // Free Trial Password Check
+    document.getElementById('submitPassword').addEventListener('click', () => {
+      const enteredPassword = document.getElementById('trialPassword').value.trim();
+      if (!enteredPassword) {
+        alert('Password cannot be empty.');
+        return;
+      }
+      if (enteredPassword === trialPassword) {
+        alert('Password correct! Welcome to the bot.');
+        togglePopup('freeTrialPopup', false);
+        togglePopup('signalPage', true);
+        updateStatus("Awaiting signal...");
+      } else {
+        alert('Incorrect password. Please try again.');
+      }
+    });
+
+    // Signal Generation with WhatsApp Redirection
+    document.getElementById('getSignal').addEventListener('click', () => {
+      const pair = document.getElementById('pairSelect').value;
+      const loader = document.getElementById('loader');
+      const signalResult = document.getElementById('signalResult');
+      const whatsappNumber = "8801606811561"; // WhatsApp number to redirect
+      updateStatus("Getting signal...");
+      loader.style.display = 'block';
+      signalResult.textContent = '';
+
+      setTimeout(() => {
+        loader.style.display = 'none';
+        const signals = ['UP', 'DOWN'];
+        const signal = signals[Math.floor(Math.random() * signals.length)];
+        const time = randomTimes[Math.floor(Math.random() * randomTimes.length)];
+        signalResult.textContent = `Pair: ${pair} | Signal: ${signal} | Time: ${time} Min`;
+        updateStatus("Signal received.");
+
+        // Redirect to WhatsApp with signal details
+        const message = `Signal Details:\nPair: ${pair}\nSignal: ${signal}\nTime: ${time} Min`;
+        const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+        setTimeout(() => {
+          window.location.href = whatsappLink;
+        }, 2000); // Redirect after 2 seconds
+      }, Math.random() * 2000 + 5000);
+    });
+
+    // Event Listeners for Buttons
+    document.getElementById('freeTrialBtn').addEventListener('click', () => togglePopup('freeTrialPopup', true));
+    document.getElementById('vipBtn').addEventListener('click', () => togglePopup('vipPopup', true));
+    document.querySelectorAll('.close-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const popup = btn.closest('.popup');
+        togglePopup(popup.id, false);
+      });
+    });
+  </script>
+</body>
+</html>
